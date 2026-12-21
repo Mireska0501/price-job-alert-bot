@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "price-job-alert-bot"
+version = "0.1.0"
+description = "Scheduled checker that scrapes a page, diffs price/stock vs SQLite state, and emits alerts."
+requires-python = ">=3.10"
+dependencies = ["requests", "beautifulsoup4"]
+
+[project.scripts]
+price-job-alert-bot = "price_job_alert_bot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
